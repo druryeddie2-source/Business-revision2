@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQA Business · Year 1 Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F8ECDC;
+  --card:#FFFCF6;
+  --deep:#F0DEC4;
+  --ink:#20242F;
+  --ink-soft:#6B6453;
+  --claret:#8E1F3F;
+  --claret-soft:#F3E0E0;
+  --teal:#0C6B73;
+  --line:#E2CDAE;
+  --red:#BC4332;
+  --amber:#CE8E1F;
+  --green:#2F7D5B;
+  --sidebar-w:300px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15.5px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",monospace}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* ---------- top bar (mobile) ---------- */
+.topbar{display:none;position:fixed;top:0;left:0;right:0;height:56px;z-index:40;
+  background:var(--paper);border-bottom:1px solid var(--line);
+  align-items:center;gap:12px;padding:0 14px}
+.topbar-brand{font-family:"Newsreader",serif;font-weight:700;font-size:19px}
+.topbar-brand .mono{font-size:11px;color:var(--claret);font-weight:500;letter-spacing:.06em;display:block;line-height:1.1}
+#menuBtn{background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;flex-shrink:0}
+#menuBtn span{display:block;width:18px;height:2px;background:var(--ink)}
+#scrim{display:none;position:fixed;inset:0;background:rgba(32,36,47,.45);z-index:45}
+#scrim.show{display:block}
+
+/* ---------- sidebar ---------- */
+#sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:var(--paper);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:50;
+  transition:transform .25s ease;
+}
+.masthead{padding:26px 22px 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--claret);font-weight:500}
+.brand{font-family:"Newsreader",serif;font-weight:700;font-size:36px;line-height:1.05;margin-top:6px}
+.brand i{font-style:italic;font-weight:500}
+.brand-dot{color:var(--claret)}
+.brand-sub{font-size:12.5px;color:var(--ink-soft);margin-top:7px;line-height:1.45}
+
+#nav{flex:1;overflow-y:auto;padding:12px 12px 12px}
+.nav-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);padding:14px 10px 6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;width:100%;
+  background:none;border:none;border-radius:9px;
+  padding:9px 10px;text-align:left;color:var(--ink);font-size:14px;
+}
+.nav-item:hover{background:var(--deep)}
+.nav-item.active{background:var(--ink);color:var(--card)}
+.nav-item.active .nav-code{color:#F2C9A8}
+.nav-item.active .nav-dots .dot{border-color:rgba(255,252,246,.35)}
+.nav-code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--claret);width:34px;flex-shrink:0;font-weight:500}
+.nav-name{flex:1;line-height:1.3}
+.nav-dots{display:flex;gap:3px;flex-shrink:0}
+.dot{width:7px;height:7px;border-radius:2px;border:1px solid var(--line);background:transparent}
+.dot.r{background:var(--red);border-color:var(--red)}
+.dot.a{background:var(--amber);border-color:var(--amber)}
+.dot.g{background:var(--green);border-color:var(--green)}
+
+.side-foot{border-top:1px solid var(--line);padding:14px 22px 18px}
+.linkish{background:none;border:none;color:var(--teal);font-size:12.5px;text-decoration:underline;text-underline-offset:2px;padding:0}
+.foot-note{font-size:11.5px;color:var(--ink-soft);margin-top:8px;line-height:1.45}
+
+/* ---------- main ---------- */
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:34px 44px 80px}
+.search-row{max-width:880px;margin:0 auto 26px}
+#search{
+  width:100%;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);padding:12px 16px;font-size:14px;
+  font-family:"IBM Plex Mono",monospace;color:var(--ink);
+}
+#search::placeholder{color:#A89B82}
+#view{max-width:880px;margin:0 auto}
+
+/* ---------- home ---------- */
+.hero{padding:18px 0 8px}
+.hero h1{font-family:"Newsreader",serif;font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.06;margin:10px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--claret)}
+.lede{font-size:16.5px;color:var(--ink-soft);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat b{display:block;font-family:"Newsreader",serif;font-weight:700;font-size:34px;line-height:1}
+.stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.stat.s-g b{color:var(--green)}.stat.s-a b{color:var(--amber)}.stat.s-r b{color:var(--red)}
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.unit-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 20px 16px;text-align:left;display:flex;flex-direction:column;gap:8px;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.unit-card:hover{border-color:var(--claret);transform:translateY(-2px)}
+.unit-card .nav-code{width:auto}
+.unit-card h3{font-family:"Newsreader",serif;font-weight:600;font-size:21px;line-height:1.2}
+.unit-card .meta{font-size:12.5px;color:var(--ink-soft)}
+.seg-bar{display:flex;gap:3px;margin-top:4px}
+.seg{height:6px;flex:1;border-radius:3px;background:var(--deep)}
+.seg.r{background:var(--red)}.seg.a{background:var(--amber)}.seg.g{background:var(--green)}
+.unit-card .go{margin-top:4px;font-size:13px;color:var(--teal);font-weight:500}
+
+/* ---------- unit + topic cards ---------- */
+.unit-head{padding:6px 0 20px}
+.unit-head h1{font-family:"Newsreader",serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:8px 0 8px}
+.unit-blurb{color:var(--ink-soft);max-width:62ch}
+.backlink{background:none;border:none;color:var(--teal);font-size:13px;padding:0;margin-bottom:14px;text-decoration:underline;text-underline-offset:2px}
+
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.topic-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;background:var(--deep);border-radius:6px;padding:2px 8px;color:var(--ink);font-weight:500;margin-bottom:6px}
+.topic h2{font-family:"Newsreader",serif;font-weight:600;font-size:23px;line-height:1.2}
+.topic .found-in{font-size:12px;color:var(--ink-soft);margin-top:2px}
+
+.rag{display:flex;align-items:center;gap:6px}
+.rag-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-right:2px}
+.rag button{
+  border:1px solid var(--line);background:var(--card);border-radius:7px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;
+  width:32px;height:28px;color:var(--ink-soft);
+}
+.rag button:hover{border-color:var(--ink-soft)}
+.rag button.on-r{background:var(--red);border-color:var(--red);color:#fff}
+.rag button.on-a{background:var(--amber);border-color:var(--amber);color:#fff}
+.rag button.on-g{background:var(--green);border-color:var(--green);color:#fff}
+
+.sect{margin-top:16px}
+.sect-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.term{font-size:14px;line-height:1.5}
+.term b{font-weight:600}
+.notes{list-style:none}
+.notes li{position:relative;padding-left:18px;margin-bottom:7px;font-size:14.5px}
+.notes li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;background:var(--claret);border-radius:1px}
+.formulas{display:flex;flex-direction:column;gap:6px}
+.formula{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;
+  background:var(--deep);border-left:3px solid var(--teal);
+  border-radius:0 8px 8px 0;padding:8px 12px;color:var(--ink);
+}
+.formula b{color:var(--teal);font-weight:500}
+.evals{list-style:none;border-left:3px solid var(--teal);padding-left:14px}
+.evals li{font-size:14px;margin-bottom:7px;color:#3D4250}
+.empty{padding:40px 0;color:var(--ink-soft);font-size:15px}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+@media (max-width: 980px){
+  .topbar{display:flex}
+  #sidebar{transform:translateX(-105%);width:min(320px,86vw);box-shadow:6px 0 24px rgba(0,0,0,.12)}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0;padding:78px 18px 60px}
+  .stats{grid-template-columns:1fr 1fr}
+  .unit-grid{grid-template-columns:1fr}
+  .terms{grid-template-columns:1fr}
+  .topic{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="menuBtn" aria-label="Open unit menu"><span></span><span></span><span></span></button>
+  <div class="topbar-brand"><span class="mono">AQA · YEAR 1</span>Business.</div>
+</header>
+<div id="scrim"></div>
+<aside id="sidebar" aria-label="Units and reference">
+  <div class="masthead">
+    <div class="eyebrow mono">AQA · A-LEVEL · YEAR 1</div>
+    <div class="brand">Business<span class="brand-dot">.</span></div>
+    <div class="brand-sub">Units 3.1–3.6 — notes, key terms, formulas &amp; exam technique.</div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <button id="resetBtn" class="linkish">Reset confidence ratings</button>
+    <p class="foot-note">Revision summaries — always cross-check against the AQA specification.</p>
+  </div>
+</aside>
+<main id="main">
+  <div class="search-row">
+    <input id="search" type="search" placeholder="Search topics… try “elasticity”, “kaizen”, “break-even”" aria-label="Search all topics">
+  </div>
+  <div id="view"></div>
+</main>
+<script>
+const UNITS = [
+{
+  code:"3.1", name:"What is business?",
+  blurb:"Why businesses exist, the forms they take, and the outside world they operate in.",
+  topics:[
+  {
+    id:"3.1.1", title:"Understanding the nature & purpose of business",
+    terms:[
+      {t:"Mission statement",d:"the overriding purpose of the business — why it exists, in qualitative terms."},
+      {t:"Corporate objectives",d:"specific, measurable targets set for the whole business, flowing from the mission."},
+      {t:"Revenue",d:"income from sales: selling price × quantity sold."},
+      {t:"Fixed costs",d:"costs that do not change with output (rent, salaries, insurance)."},
+      {t:"Variable costs",d:"costs that rise and fall with output (raw materials, packaging)."},
+      {t:"Profit",d:"the surplus of total revenue over total costs."}
+    ],
+    points:[
+      "Businesses exist to provide goods and services and to <strong>add value</strong> — making the output worth more than the cost of the inputs.",
+      "The mission sets the purpose; corporate objectives turn it into targets; functional objectives (marketing, operations, finance, HR) support those. Hierarchy: <strong>mission → corporate → functional</strong>.",
+      "Common objectives: <strong>profit, growth, survival, cash flow, social and ethical objectives</strong>. Good objectives are SMART — specific, measurable, achievable, realistic, time-bound.",
+      "Objectives shift with circumstances: a start-up prioritises survival and cash flow; an established plc prioritises profit and growth for shareholders.",
+      "Why objectives matter: they give direction, motivate staff, allow coordination between functions and provide a yardstick to review performance against."
+    ],
+    formulas:[
+      {f:"Revenue",e:"selling price × quantity sold"},
+      {f:"Total costs",e:"fixed costs + variable costs"},
+      {f:"Profit",e:"total revenue − total costs"}
+    ],
+    evals:[
+      "The 'right' objective depends on context — survival in a recession or for a new entrant; profit and growth when conditions are stable.",
+      "Objectives can conflict: maximising short-term profit may clash with ethical or environmental aims and with long-term growth.",
+      "A mission is only valuable if it genuinely shapes decisions — otherwise it is just PR."
+    ]
+  },
+  {
+    id:"3.1.2", title:"Understanding different business forms",
+    terms:[
+      {t:"Sole trader",d:"a business owned by one person with unlimited liability."},
+      {t:"Private limited company (Ltd)",d:"shares sold privately, owners have limited liability."},
+      {t:"Public limited company (plc)",d:"shares traded openly on the stock market; minimum £50,000 share capital."},
+      {t:"Limited liability",d:"shareholders can only lose the amount they invested — personal assets are protected."},
+      {t:"Unlimited liability",d:"the owner is personally responsible for all business debts."},
+      {t:"Ordinary share capital",d:"finance raised by selling shares; shareholders become part-owners."},
+      {t:"Market capitalisation",d:"the total stock-market value of a company."},
+      {t:"Dividend",d:"a share of profits paid out to shareholders, usually per share."}
+    ],
+    points:[
+      "<strong>Sole trader:</strong> quick and cheap to set up, owner keeps all profit and control — but unlimited liability, limited finance and reliance on one person.",
+      "<strong>Ltd:</strong> limited liability and a separate legal identity; shares cannot be sold to the public, which protects control but restricts finance.",
+      "<strong>Plc:</strong> can raise large sums on the stock market — but faces takeover threat, costly regulation, public scrutiny and pressure for short-term returns.",
+      "<strong>Private sector</strong> = owned by individuals/shareholders; <strong>public sector</strong> = owned by the state. <strong>Non-profits</strong> (charities, mutuals) pursue social objectives and reinvest surpluses.",
+      "Shareholders provide capital, vote at AGMs and receive dividends. People invest for <strong>dividends + capital growth</strong> (a rising share price).",
+      "Share price is influenced by: current and expected profits, dividend policy, the state of the economy, investor confidence and takeover speculation.",
+      "Why share price changes matter: a falling price makes raising finance harder, increases takeover vulnerability and damages confidence and reputation.",
+      "Ownership shapes behaviour: a family-run Ltd can take a long view; a plc may be pushed towards short-termism by institutional investors."
+    ],
+    formulas:[
+      {f:"Market capitalisation",e:"current share price × number of shares issued"}
+    ],
+    evals:[
+      "The best form depends on the trade-off between <strong>finance, control and risk</strong> — going public raises capital but dilutes control.",
+      "Limited liability encourages enterprise and investment, but Ltd shares are hard to sell, so investors' money is locked in.",
+      "Changing form (e.g. floating as a plc) changes objectives — shareholder returns start to dominate decision making."
+    ]
+  },
+  {
+    id:"3.1.3", title:"Businesses & the external environment",
+    terms:[
+      {t:"External environment",d:"factors outside a business's control that affect its costs and demand."},
+      {t:"Market conditions",d:"the level of demand, growth and competition in a market."},
+      {t:"Interest rate",d:"the cost of borrowing money / reward for saving."},
+      {t:"Demographic factors",d:"characteristics of the population — age structure, migration, household size."},
+      {t:"Fair trade",d:"paying producers (often in developing countries) a fair, stable price."}
+    ],
+    points:[
+      "The spec lists six factors: <strong>competition, market conditions, incomes, interest rates, demographic factors, environmental issues &amp; fair trade</strong>. Each affects either demand, costs, or both.",
+      "<strong>Competition:</strong> new entrants or aggressive rivals force prices down and push firms to differentiate, raising marketing and quality costs.",
+      "<strong>Market conditions:</strong> a growing market lifts all firms; a declining one intensifies rivalry and squeezes margins.",
+      "<strong>Incomes:</strong> rising incomes boost demand, especially for luxury (income-elastic) goods; falling incomes can help inferior goods (e.g. value ranges).",
+      "<strong>Interest rates:</strong> a rise makes borrowing dearer — firms delay investment, and demand falls for goods bought on credit (cars, houses, furniture). Heavily indebted firms are hit hardest.",
+      "<strong>Demographics:</strong> an ageing population shifts demand (healthcare, leisure) and shrinks the working-age labour supply; migration affects both demand and recruitment.",
+      "<strong>Environment &amp; fair trade:</strong> sustainability expectations raise costs (sourcing, packaging, compliance) but can build brand loyalty and justify premium prices."
+    ],
+    formulas:[],
+    evals:[
+      "Impact depends on the product: necessities are less sensitive to incomes and rates than big-ticket, credit-financed purchases.",
+      "External change creates opportunities as well as threats — the winners are firms that anticipate and adapt fastest.",
+      "Several factors often move together (e.g. rates rise to cool an overheating economy), so analyse the combined effect."
+    ]
+  }
+]},
+{
+  code:"3.2", name:"Managers, leadership & decision making",
+  blurb:"How managers lead, how decisions get made — and who has a stake in them.",
+  topics:[
+  {
+    id:"3.2.1", title:"Management, leadership & decision making",
+    terms:[
+      {t:"Management",d:"organising resources and people day-to-day to achieve objectives."},
+      {t:"Leadership",d:"inspiring people and setting direction; influencing others to follow."},
+      {t:"Autocratic",d:"leader decides alone; one-way communication; close supervision."},
+      {t:"Democratic",d:"employees consulted and involved in decisions; two-way communication."},
+      {t:"Paternalistic",d:"leader decides, but in what they judge to be employees' best interests."},
+      {t:"Laissez-faire",d:"employees largely left to make their own decisions."}
+    ],
+    points:[
+      "What managers do: <strong>set objectives, analyse, lead, make decisions, review</strong> performance against targets.",
+      "Managers implement and organise; leaders motivate and set a vision. In practice good managers need both skill-sets.",
+      "<strong>Tannenbaum &amp; Schmidt continuum:</strong> a sliding scale of manager authority vs subordinate freedom — <strong>tells → sells → consults → joins</strong>.",
+      "<strong>Blake Mouton grid:</strong> plots concern for the task against concern for people. Key styles: impoverished (1,1), task/'produce or perish' (9,1), country club (1,9), middle-of-the-road (5,5), <strong>team leader (9,9)</strong> — high concern for both.",
+      "Influences on style: the manager's personality and experience, the skill and attitude of the workforce, time pressure and the nature of the task, and the culture/tradition of the business.",
+      "Effectiveness is situational: a crisis or unskilled workforce may need direction; skilled, creative teams respond better to involvement."
+    ],
+    formulas:[],
+    evals:[
+      "No single best style — the strongest answers match style to <strong>context</strong> (task, people, time).",
+      "Style has knock-on effects: autocratic approaches can speed decisions but raise labour turnover and suppress ideas.",
+      "Leaders may need to flex style as a business grows — what works for a founder with 5 staff fails with 500."
+    ]
+  },
+  {
+    id:"3.2.2", title:"Understanding management decision making",
+    terms:[
+      {t:"Risk",d:"the chance of incurring a loss where probabilities can be estimated."},
+      {t:"Uncertainty",d:"unpredictable outcomes that cannot be given a probability."},
+      {t:"Opportunity cost",d:"the value of the next best alternative given up."},
+      {t:"Scientific decision making",d:"decisions based on data and a logical process."},
+      {t:"Intuition",d:"decisions based on hunch, instinct and experience."},
+      {t:"Decision tree",d:"a diagram mapping options, probabilities and financial outcomes."},
+      {t:"Expected value",d:"the weighted average outcome of a chance event."},
+      {t:"Net gain",d:"expected value minus the initial cost of the option."}
+    ],
+    points:[
+      "Decision making weighs <strong>risk, reward and uncertainty</strong> — and every choice carries an opportunity cost.",
+      "<strong>Scientific (data-based) decisions:</strong> evidence-led, reduce bias, easier to justify — but slow, costly, and data can be outdated or wrong.",
+      "<strong>Intuition:</strong> fast and cheap, valuable when data is scarce or time is short — but prone to bias and hard to defend for major, irreversible decisions.",
+      "<strong>Decision trees:</strong> squares = decision points, circles = chance nodes (probabilities at each chance node sum to 1). Work right-to-left: calculate each option's expected value, subtract its cost, choose the highest net gain.",
+      "Influences on decisions: the <strong>mission and objectives, ethics, resource constraints</strong>, and the <strong>external environment</strong> including competition."
+    ],
+    formulas:[
+      {f:"Expected value",e:"Σ (probability × payoff) for each outcome"},
+      {f:"Net gain",e:"expected value − initial cost of the option"}
+    ],
+    evals:[
+      "Decision trees force managers to quantify options and consider risk — but the probabilities are estimates, and the model ignores qualitative factors (morale, brand, ethics).",
+      "Best used as <strong>one input</strong> alongside judgement, not a substitute for it.",
+      "The bigger and less reversible the decision, the stronger the case for a scientific approach."
+    ]
+  },
+  {
+    id:"3.2.3", title:"The role & importance of stakeholders",
+    terms:[
+      {t:"Stakeholder",d:"any individual or group with an interest in a business's activities."},
+      {t:"Shareholder",d:"an owner of shares — one (powerful) type of stakeholder."},
+      {t:"Stakeholder mapping",d:"plotting stakeholders by their power and their interest."},
+      {t:"Mendelow's matrix",d:"the power–interest grid used to decide how to manage each group."}
+    ],
+    points:[
+      "Key stakeholders and their interests: <strong>shareholders</strong> (dividends, share price), <strong>employees</strong> (pay, security, conditions), <strong>customers</strong> (value, quality, service), <strong>suppliers</strong> (regular orders, prompt payment), <strong>local community</strong> (jobs, environment), <strong>government</strong> (taxes, employment, compliance).",
+      "Interests <strong>overlap</strong> (everyone benefits from a successful business) but also <strong>conflict</strong>: higher wages vs dividends; lower prices vs profit margins; expansion vs community disruption.",
+      "<strong>Mendelow's matrix:</strong> high power + high interest = <strong>key players — manage closely</strong>; high power + low interest = keep satisfied; low power + high interest = keep informed; low power + low interest = minimal effort.",
+      "Influences on relationships: business objectives (shareholder- vs stakeholder-focused), leadership style, market pressures and external scrutiny (media, regulators).",
+      "Managing relationships through <strong>communication and consultation</strong> builds trust, improves decisions and reduces resistance to change."
+    ],
+    formulas:[],
+    evals:[
+      "A stakeholder approach can cost profit short term but build reputation, loyalty and smoother change long term.",
+      "Stakeholder positions shift — a community group gaining media attention moves quadrants and demands a new approach.",
+      "Consultation slows decisions; the skill is judging when buy-in matters more than speed."
+    ]
+  }
+]},
+{
+  code:"3.3", name:"Improving marketing performance",
+  blurb:"Objectives, markets and customers — and the decisions behind the marketing mix.",
+  topics:[
+  {
+    id:"3.3.1", title:"Setting marketing objectives",
+    terms:[
+      {t:"Marketing objective",d:"a specific, measurable marketing target (e.g. grow market share to 12% in 2 years)."},
+      {t:"Sales volume",d:"the number of units sold."},
+      {t:"Sales value",d:"the revenue earned from those sales."},
+      {t:"Market size",d:"total sales of all firms in a market (volume or value)."},
+      {t:"Market share",d:"a firm's sales as a percentage of total market sales."},
+      {t:"Brand loyalty",d:"customers repeatedly choosing one brand over rivals."}
+    ],
+    points:[
+      "The spec's marketing objectives: <strong>sales volume and sales value, market size, market share, brand loyalty</strong>.",
+      "<strong>Internal influences:</strong> corporate objectives (marketing must serve them), available finance, production capacity and HR skills.",
+      "<strong>External influences:</strong> competitors' actions, the economy, technological change and shifting consumer tastes.",
+      "Value of setting them: gives the marketing function direction, coordinates it with operations/finance/HR, motivates the team and provides a benchmark for review."
+    ],
+    formulas:[
+      {f:"Market share (%)",e:"firm's sales ÷ total market sales × 100"},
+      {f:"Market growth (%)",e:"(new market size − old market size) ÷ old market size × 100"}
+    ],
+    evals:[
+      "Objectives must be realistic given the competitive and economic climate — share targets in a shrinking market may be unwise.",
+      "Volume and value can pull apart: discounting lifts volume but can cut sales value and cheapen the brand.",
+      "Marketing objectives are only useful if the other functions can deliver them (capacity, finance, staff)."
+    ]
+  },
+  {
+    id:"3.3.2", title:"Understanding markets & customers",
+    terms:[
+      {t:"Primary research",d:"new data collected first-hand (surveys, focus groups, observation)."},
+      {t:"Secondary research",d:"existing data (government statistics, market reports, internet)."},
+      {t:"Qualitative data",d:"opinions and attitudes — rich but hard to compare."},
+      {t:"Quantitative data",d:"numerical data — measurable and comparable."},
+      {t:"Sampling",d:"researching a representative group rather than everyone (random, stratified, quota)."},
+      {t:"Correlation",d:"an apparent relationship between two variables."},
+      {t:"Extrapolation",d:"extending a past trend into the future."},
+      {t:"Confidence interval",d:"the range within which the true figure is likely to lie (e.g. ±3% at 95% confidence)."},
+      {t:"Price elasticity of demand (PED)",d:"how responsive demand is to a change in price."},
+      {t:"Income elasticity of demand (YED)",d:"how responsive demand is to a change in incomes."}
+    ],
+    points:[
+      "Markets are <strong>dynamic</strong>: online retailing keeps growing, innovation creates and destroys markets, and consumer tastes shift — businesses must adapt or lose relevance.",
+      "<strong>Primary research</strong> is specific and up to date but slow and expensive; <strong>secondary</strong> is quick and cheap but generic and possibly dated.",
+      "Bigger, well-chosen samples are more reliable but cost more — sampling is always a cost/accuracy trade-off.",
+      "<strong>Market mapping</strong> plots brands against two variables (e.g. price vs quality) to spot gaps and clarify positioning.",
+      "Interpreting data: correlation is <strong>not</strong> causation; extrapolation assumes the past trend continues — dangerous in fast-changing markets; confidence intervals show how much trust to place in a result.",
+      "<strong>PED:</strong> elastic (>1 ignoring the sign) → cutting price raises revenue; inelastic (<1) → raising price raises revenue. Branding and fewer substitutes make demand more inelastic.",
+      "<strong>YED:</strong> positive for normal goods (luxuries >1, necessities between 0 and 1); negative for inferior goods. Tells you how a boom or recession will hit demand.",
+      "Data feeds <strong>marketing decision making and planning</strong> — choosing segments, setting prices, forecasting sales and budgeting."
+    ],
+    formulas:[
+      {f:"PED",e:"% change in quantity demanded ÷ % change in price"},
+      {f:"YED",e:"% change in quantity demanded ÷ % change in income"},
+      {f:"% change",e:"change ÷ original × 100"}
+    ],
+    evals:[
+      "Research reduces risk but never removes it — and it costs money and time; weigh the cost of research against the cost of getting it wrong.",
+      "Elasticity values are estimates from past data; competitor reactions and changing tastes can make them unreliable.",
+      "Quant tells you <em>what</em> is happening; qual tells you <em>why</em> — strong decisions usually need both."
+    ]
+  },
+  {
+    id:"3.3.3", title:"Segmentation, targeting & positioning",
+    terms:[
+      {t:"Segmentation",d:"dividing a market into groups with similar needs."},
+      {t:"Targeting",d:"choosing which segment(s) to serve."},
+      {t:"Positioning",d:"how the product is perceived relative to rivals in customers' minds."},
+      {t:"Niche market",d:"a small, specialised segment of a larger market."},
+      {t:"Mass market",d:"selling to the whole market with a standardised product."}
+    ],
+    points:[
+      "Segmentation methods: <strong>demographic</strong> (age, gender, social class), <strong>geographic</strong>, <strong>income</strong>, <strong>behavioural</strong> (usage rate, loyalty, occasion).",
+      "Benefits of segmenting: meet needs more precisely, target marketing spend efficiently, charge premium prices, spot underserved gaps. Drawbacks: extra cost and complexity; segments change over time.",
+      "<strong>Niche targeting:</strong> less competition, loyal customers, premium pricing — but small volumes, vulnerable to demand shifts and to big firms entering.",
+      "<strong>Mass marketing:</strong> huge volumes and economies of scale — but intense price competition and generic appeal.",
+      "Positioning is shaped by competitors' positions, technological change and shifting consumer tastes; a market map helps choose (and re-choose) the position."
+    ],
+    formulas:[],
+    evals:[
+      "Positioning is a promise — the whole marketing mix (price, quality, place, promotion) must consistently back it up.",
+      "Niche success attracts imitators; sustaining it needs continuous differentiation or brand strength.",
+      "Repositioning is possible but slow and expensive — perceptions are sticky."
+    ]
+  },
+  {
+    id:"3.3.4", title:"Using the marketing mix (7Ps)",
+    terms:[
+      {t:"Marketing mix",d:"the 7Ps: product, price, promotion, place, people, process, physical environment."},
+      {t:"Boston Matrix",d:"portfolio analysis plotting market share against market growth."},
+      {t:"Product life cycle",d:"the stages a product passes through: development, introduction, growth, maturity, decline."},
+      {t:"Extension strategy",d:"action taken to prolong maturity and delay decline."},
+      {t:"Price skimming",d:"launching at a high price, lowering it over time."},
+      {t:"Penetration pricing",d:"launching at a low price to win share fast."},
+      {t:"Multi-channel distribution",d:"selling through several channels at once (stores, online, third parties)."},
+      {t:"E-commerce",d:"buying and selling online."}
+    ],
+    points:[
+      "<strong>Product:</strong> design, function and aesthetics must match the target segment; innovation and new product development keep the portfolio fresh.",
+      "<strong>Boston Matrix:</strong> <strong>stars</strong> (high share, high growth — invest), <strong>cash cows</strong> (high share, low growth — milk for cash), <strong>question marks</strong> (low share, high growth — build or drop), <strong>dogs</strong> (low share, low growth — usually divest). A balanced portfolio uses cash cows to fund stars and question marks.",
+      "<strong>Product life cycle:</strong> cash flow is negative in development/introduction and strongest in maturity. Extension strategies: update the product, find new markets or uses, fresh promotion, price cuts, new packaging.",
+      "<strong>Price:</strong> skimming suits innovative products with few rivals; penetration suits price-sensitive mass markets. Other influences: costs, PED, competitors, brand strength and life-cycle stage. Price leaders set prices; price takers follow.",
+      "<strong>Promotion:</strong> advertising, sales promotion, PR, sponsorship, direct/digital marketing and branding — the blend depends on audience, budget and product.",
+      "<strong>Place:</strong> direct vs retailers vs wholesalers; multi-channel widens reach but adds cost and risks channel conflict.",
+      "<strong>People, process, physical environment</strong> matter most in services — staff quality, smooth systems and the look/feel of the environment shape the experience.",
+      "An <strong>integrated mix</strong> is consistent: a premium product needs premium pricing, selective distribution and matching promotion.",
+      "<strong>Digital marketing &amp; e-commerce:</strong> precise targeting, measurable campaigns, low entry barriers and rich customer data — but fierce price transparency and online competition."
+    ],
+    formulas:[],
+    evals:[
+      "Models like the Boston Matrix and PLC are snapshots and simplifications — useful for discussion, weak as predictors.",
+      "The 'right' mix depends entirely on positioning and the target segment — there is no universally correct blend.",
+      "Digital shifts power to consumers (reviews, comparisons), making product quality and service harder to fake."
+    ]
+  }
+]},
+{
+  code:"3.4", name:"Improving operational performance",
+  blurb:"Efficiency, quality and inventory — turning operations into a competitive weapon.",
+  topics:[
+  {
+    id:"3.4.1", title:"Setting operational objectives",
+    terms:[
+      {t:"Operational objectives",d:"targets for the operations function."},
+      {t:"Unit cost",d:"the average cost of producing one unit."},
+      {t:"Speed of response",d:"how quickly an order or request is fulfilled."},
+      {t:"Dependability",d:"reliability — doing what you promised, on time."},
+      {t:"Flexibility",d:"ability to vary volume, mix or delivery to suit demand."},
+      {t:"Added value",d:"the difference between the selling price and the cost of inputs."}
+    ],
+    points:[
+      "The spec's operational objectives: <strong>costs, quality, speed of response, flexibility, dependability, environmental objectives, added value</strong>.",
+      "Low unit costs support competitive pricing; quality, speed and dependability support differentiation and loyalty.",
+      "<strong>Internal influences:</strong> corporate objectives, finance available, HR skills, marketing requirements and the nature of the product.",
+      "<strong>External influences:</strong> competitors' performance, technology, the economy, legal and environmental standards, and supplier capability.",
+      "Environmental objectives (waste, emissions, sustainable sourcing) increasingly sit alongside cost and quality targets."
+    ],
+    formulas:[],
+    evals:[
+      "Objectives trade off — lowest cost and maximum flexibility/quality rarely coexist; priorities should mirror the competitive strategy.",
+      "Green objectives raise costs short term but protect the brand and pre-empt regulation long term.",
+      "Operational objectives only work if marketing promises match what operations can deliver."
+    ]
+  },
+  {
+    id:"3.4.2", title:"Analysing operational performance",
+    terms:[
+      {t:"Labour productivity",d:"output per employee per period."},
+      {t:"Unit cost (average cost)",d:"total costs divided by output."},
+      {t:"Capacity",d:"the maximum output possible with current resources."},
+      {t:"Capacity utilisation",d:"actual output as a percentage of maximum possible output."}
+    ],
+    points:[
+      "Higher labour productivity spreads labour costs over more units → lower unit costs → room to cut price or widen margins.",
+      "<strong>High capacity utilisation</strong> spreads fixed costs across more units, cutting unit costs. But at 100% there is no slack for maintenance, rush orders or mistakes — quality and dependability suffer. Many firms target a high-but-not-full level (around 90%).",
+      "<strong>Low utilisation</strong> means high unit costs and signals weak demand or excess capacity — responses include boosting marketing, finding new uses, or rationalising (cutting) capacity.",
+      "Drivers of productivity: training and skills, motivation, technology and well-designed processes.",
+      "Judge the numbers over time and against competitors — a single figure means little on its own."
+    ],
+    formulas:[
+      {f:"Labour productivity",e:"output per period ÷ number of employees"},
+      {f:"Unit cost",e:"total costs ÷ units of output"},
+      {f:"Capacity utilisation (%)",e:"actual output ÷ maximum possible output × 100"}
+    ],
+    evals:[
+      "Context matters: utilisation is naturally seasonal in some industries (hotels, tourism) — compare like with like.",
+      "Pushing productivity too hard can damage quality, safety and morale — the gains can be self-defeating.",
+      "Cutting capacity lowers unit costs but is hard to reverse if demand returns."
+    ]
+  },
+  {
+    id:"3.4.3", title:"Increasing efficiency & productivity",
+    terms:[
+      {t:"Efficiency",d:"producing output at the lowest possible unit cost."},
+      {t:"Lean production",d:"an approach that minimises all forms of waste."},
+      {t:"Kaizen",d:"continuous improvement through many small steps, driven by employees."},
+      {t:"Labour intensive",d:"production relying mainly on people."},
+      {t:"Capital intensive",d:"production relying mainly on machinery."},
+      {t:"Economies of scale",d:"falling unit costs as output rises."},
+      {t:"Diseconomies of scale",d:"rising unit costs as a firm becomes too large."}
+    ],
+    points:[
+      "Ways to raise efficiency and productivity: <strong>invest in technology, train staff, improve motivation, adopt lean production</strong>, and redesign processes.",
+      "<strong>Lean production</strong> attacks waste: just-in-time inventory, kaizen (continuous improvement) and minimising defects, movement and waiting time.",
+      "<strong>Choosing the resource mix:</strong> capital-intensive suits high-volume, standardised output (consistent, low unit cost, high set-up cost); labour-intensive suits low volumes, customisation and personal service.",
+      "<strong>Technology:</strong> robotics and automation raise speed, accuracy and consistency — but cost heavily upfront, may cause redundancies and resistance, and can break down.",
+      "<strong>Economies of scale:</strong> purchasing (bulk discounts), technical (bigger/better machinery), managerial (specialists), marketing (spread ad costs), financial (cheaper borrowing).",
+      "<strong>Diseconomies of scale:</strong> communication problems, coordination costs and weaker motivation in very large firms push unit costs back up."
+    ],
+    formulas:[],
+    evals:[
+      "Lean cuts cost and frees cash, but with minimal buffers it is fragile — one supply disruption can halt production.",
+      "Automation vs people is a strategic choice: consistency and cost vs flexibility and service.",
+      "Growth lowers unit costs only up to a point — beyond it, diseconomies bite unless the firm restructures."
+    ]
+  },
+  {
+    id:"3.4.4", title:"Improving quality",
+    terms:[
+      {t:"Quality",d:"consistently meeting customer expectations."},
+      {t:"Quality control",d:"inspecting finished output and rejecting defects."},
+      {t:"Quality assurance",d:"building quality into every stage so defects are prevented — everyone is responsible."},
+      {t:"Total quality management (TQM)",d:"a whole-business culture where quality is everyone's job, all the time."}
+    ],
+    points:[
+      "Why quality matters: supports premium pricing, builds loyalty and reputation, cuts the cost of failure (scrap, rework, returns, recalls) and can be a USP.",
+      "<strong>Quality control</strong> catches defects at the end — simple, but wasteful (faults already made) and inspectors, not workers, own quality.",
+      "<strong>Quality assurance</strong> prevents defects during the process — workers self-check, reducing waste and raising engagement, but it needs training and commitment.",
+      "<strong>TQM and continuous improvement (kaizen)</strong> make quality cultural: every employee, every process, small constant gains.",
+      "Difficulties of improving quality: cost of training and systems, time, and genuine culture change — staff must believe it, not just comply.",
+      "Consequences of poor quality: returns and recalls, compensation, lost loyalty, damaged reputation (amplified by online reviews) and legal action."
+    ],
+    formulas:[],
+    evals:[
+      "Prevention is usually cheaper than failure — but only if defect costs are high enough to justify the investment.",
+      "Quality must match positioning: over-engineering a budget product wastes cost without adding price.",
+      "TQM fails as a slogan; it works only with real employee buy-in and management commitment."
+    ]
+  },
+  {
+    id:"3.4.5", title:"Inventory & supply chains",
+    terms:[
+      {t:"Inventory",d:"stock held: raw materials, work-in-progress and finished goods."},
+      {t:"Buffer stock",d:"minimum inventory held as insurance against problems."},
+      {t:"Re-order level",d:"the stock level that triggers a new order."},
+      {t:"Lead time",d:"the time between ordering and receiving stock."},
+      {t:"Just-in-time (JIT)",d:"holding little or no buffer — stock arrives only as needed."},
+      {t:"Mass customisation",d:"tailoring products to individual customers at near mass-production cost."},
+      {t:"Outsourcing",d:"contracting activities out to another business."}
+    ],
+    points:[
+      "<strong>Influences on how much inventory to hold:</strong> demand patterns, perishability, storage costs, lead times, supplier reliability and bulk-buying discounts.",
+      "<strong>Inventory control charts</strong> show maximum level, re-order level, buffer (minimum) level and lead time — steeper usage lines mean faster sales; stock-outs appear when the line hits zero.",
+      "<strong>JIT:</strong> frees cash, cuts storage and waste — but depends on ultra-reliable suppliers and leaves no cover for demand spikes or supply shocks.",
+      "<strong>Mass customisation</strong> uses flexible technology and modular design to offer choice at scale (e.g. configure-your-own trainers).",
+      "<strong>Choosing suppliers:</strong> price and payment terms, quality, capacity, reliability, flexibility. The cheapest supplier is rarely the cheapest overall if quality or delivery fails.",
+      "<strong>Outsourcing:</strong> cuts costs and adds flexibility/expertise — but loses control over quality, creates dependence and can carry reputational risk.",
+      "<strong>Matching supply to demand:</strong> flexible and temporary staff, producing to order, outsourcing peaks, and better forecasting. Speed and dependability are valued by customers and can justify higher prices."
+    ],
+    formulas:[],
+    evals:[
+      "Low inventory frees working capital but risks stock-outs and lost sales — the right level depends on how predictable demand and supply are.",
+      "JIT suits stable, high-trust supply chains; buffer stock suits volatile demand or unreliable suppliers.",
+      "Outsourcing trades control for flexibility — sensible for non-core activities, risky for anything customers judge you on."
+    ]
+  }
+]},
+{
+  code:"3.5", name:"Improving financial performance",
+  blurb:"Objectives, budgets, break-even and cash — the numbers behind every decision.",
+  topics:[
+  {
+    id:"3.5.1", title:"Setting financial objectives",
+    terms:[
+      {t:"Cash flow",d:"the money flowing in and out of a business over time."},
+      {t:"Gross profit",d:"revenue minus cost of sales."},
+      {t:"Operating profit",d:"gross profit minus operating expenses (overheads)."},
+      {t:"Profit for the year",d:"operating profit after finance costs (and tax) — the 'bottom line'."},
+      {t:"Return on investment (ROI)",d:"the return generated as a percentage of the money invested."},
+      {t:"Capital structure",d:"the balance of a business's long-term finance between debt (borrowing) and equity (share capital)."}
+    ],
+    points:[
+      "<strong>Cash is not profit.</strong> Profit is revenue earned minus costs incurred; cash flow is about timing. A profitable firm can fail if cash runs out (e.g. customers pay late while wages are due now).",
+      "Financial objectives include: <strong>cash-flow targets, cost minimisation, ROI targets, capital structure objectives</strong>, and profit objectives set at gross, operating or profit-for-the-year level.",
+      "The profit ladder: revenue − cost of sales = <strong>gross profit</strong>; − operating expenses = <strong>operating profit</strong>; − net finance costs (and tax) = <strong>profit for the year</strong>.",
+      "Internal influences on financial objectives: corporate objectives, the status and resources of the business. External: the economy, competitors, and the demands of shareholders and lenders.",
+      "Value of financial objectives: focus for decisions, a benchmark for investors, and discipline over spending."
+    ],
+    formulas:[
+      {f:"Gross profit",e:"revenue − cost of sales"},
+      {f:"Operating profit",e:"gross profit − operating expenses"},
+      {f:"ROI (%)",e:"return from investment ÷ cost of investment × 100"}
+    ],
+    evals:[
+      "Tight cost or profit targets can starve marketing, training or quality — hitting this year's number at next year's expense.",
+      "Cash-flow objectives matter most for start-ups and fast growers; profit objectives matter most to established firms' investors.",
+      "A debt-heavy capital structure magnifies returns in good times and risk when interest rates rise."
+    ]
+  },
+  {
+    id:"3.5.2", title:"Analysing financial performance",
+    terms:[
+      {t:"Budget",d:"an agreed financial plan — income budgets, expenditure budgets and profit budgets."},
+      {t:"Variance",d:"the difference between a budgeted and an actual figure."},
+      {t:"Favourable variance",d:"a difference that increases profit (higher revenue or lower costs than planned)."},
+      {t:"Adverse variance",d:"a difference that reduces profit."},
+      {t:"Cash flow forecast",d:"a month-by-month prediction of receipts, payments and bank balance."},
+      {t:"Contribution per unit",d:"selling price minus variable cost per unit."},
+      {t:"Break-even output",d:"the output at which total revenue equals total costs."},
+      {t:"Margin of safety",d:"the gap between actual output and break-even output."}
+    ],
+    points:[
+      "<strong>Budgeting:</strong> aids control, coordination and delegation, and motivates if targets are agreed and achievable. Problems: time-consuming, can become rigid or political, and unrealistic targets demotivate.",
+      "<strong>Variance analysis</strong> flags where performance differs from plan (favourable or adverse) so managers investigate causes — was it price, volume, costs, or a bad budget?",
+      "<strong>Cash flow forecasts</strong> track receipts, payments, net cash flow and opening/closing balances — they reveal shortfalls in advance so finance can be arranged. But they are only estimates and can be derailed by shocks.",
+      "<strong>Break-even analysis:</strong> contribution per unit pays off fixed costs; output beyond break-even generates profit. A rise in fixed costs or fall in contribution (price down / variable costs up) raises break-even output.",
+      "Break-even charts show total revenue vs total costs; the margin of safety shows how far sales can fall before losses begin.",
+      "<strong>Profit margins</strong> (gross, operating, profit for the year) show how well revenue converts to profit — judge them over time and against rivals."
+    ],
+    formulas:[
+      {f:"Contribution per unit",e:"selling price − variable costs per unit"},
+      {f:"Break-even output",e:"fixed costs ÷ contribution per unit"},
+      {f:"Margin of safety",e:"actual output − break-even output"},
+      {f:"Total contribution",e:"contribution per unit × units sold"},
+      {f:"Gross profit margin (%)",e:"gross profit ÷ revenue × 100"},
+      {f:"Operating profit margin (%)",e:"operating profit ÷ revenue × 100"},
+      {f:"Profit for the year margin (%)",e:"profit for the year ÷ revenue × 100"},
+      {f:"Variance",e:"actual figure − budgeted figure (favourable or adverse)"}
+    ],
+    evals:[
+      "Break-even is simple and great for 'what-if' analysis — but it assumes everything made is sold, costs and revenue are linear, and a single product.",
+      "Budgets motivate only when owned by the people responsible for them; imposed budgets invite gaming.",
+      "Forecasts age fast in volatile markets — they should be living documents, updated as facts change."
+    ]
+  },
+  {
+    id:"3.5.3", title:"Sources of finance",
+    terms:[
+      {t:"Internal finance",d:"money from within: retained profit, sale of assets."},
+      {t:"Retained profit",d:"profit kept in the business rather than paid as dividends."},
+      {t:"Overdraft",d:"borrowing flexibly through the bank account up to a limit."},
+      {t:"Bank loan",d:"a fixed sum borrowed and repaid with interest over a set period."},
+      {t:"Share capital",d:"finance raised by selling new shares."},
+      {t:"Venture capital",d:"investment in riskier businesses in exchange for a significant equity stake."},
+      {t:"Debt factoring",d:"selling unpaid invoices to a factor for immediate cash (most of their value)."},
+      {t:"Crowd funding",d:"raising many small amounts from the public via online platforms."}
+    ],
+    points:[
+      "<strong>Retained profit:</strong> no interest, no dilution — but limited to past profits and has an opportunity cost (could have paid dividends).",
+      "<strong>Sale of assets:</strong> raises cash from what you already own — but the asset is gone, and it is a one-off.",
+      "<strong>Overdraft:</strong> flexible, only pay for what you use — but expensive and repayable on demand; for short-term gaps only.",
+      "<strong>Bank loan:</strong> structured and predictable — but interest is payable regardless of performance and security may be required.",
+      "<strong>Share capital:</strong> no repayment obligation — but dilutes ownership and shareholders expect dividends.",
+      "<strong>Venture capital:</strong> brings money plus expertise and contacts for businesses banks consider too risky — but takes a large equity stake and influence.",
+      "<strong>Debt factoring:</strong> instant cash from invoices and the factor chases payment — but you sacrifice a slice of revenue.",
+      "<strong>Crowd funding:</strong> finance plus publicity and market validation — but the idea is public, success is not guaranteed and platforms take fees.",
+      "<strong>Choosing a source:</strong> cost, control (dilution?), risk, the purpose and duration of the need, the legal form (only companies sell shares; only plcs to the public), and existing debt levels."
+    ],
+    formulas:[],
+    evals:[
+      "Match the source to the use: short-term gaps → overdraft/factoring; long-term assets → loans, share capital or retained profit.",
+      "The cheapest source is not always best — flexibility, speed and keeping control all carry value.",
+      "Heavy borrowing raises fixed interest commitments, increasing risk if revenue dips."
+    ]
+  },
+  {
+    id:"3.5.4", title:"Improving cash flow & profits",
+    terms:[
+      {t:"Receivables (debtors)",d:"money owed to the business by customers."},
+      {t:"Payables (creditors)",d:"money the business owes to suppliers."}
+    ],
+    points:[
+      "<strong>Improving cash flow:</strong> chase receivables and shorten customer credit terms; negotiate longer payment terms with suppliers; use debt factoring; arrange an overdraft; cut inventory (move towards JIT); sell underused assets; delay non-essential spending.",
+      "<strong>Difficulties:</strong> squeezing customers can lose sales; delaying suppliers damages relationships and future terms; factoring sacrifices margin; cutting stock risks stock-outs. Many fixes are one-off rather than structural.",
+      "<strong>Improving profit — four levers:</strong> raise prices (works if demand is price inelastic); cut variable costs (cheaper suppliers, less waste — risk to quality); cut fixed overheads (risk to capacity and morale); raise volume (usually needs marketing spend first).",
+      "Distinguish short-term fixes from long-term improvement: real profit growth usually combines efficiency gains with stronger products and marketing.",
+      "Always link back to the cause: a cash problem from late payers needs credit control, not a price rise."
+    ],
+    formulas:[],
+    evals:[
+      "Every lever has a trade-off — the best choice depends on PED, competitive position and which costs dominate.",
+      "Improving cash flow is about timing; improving profit is about totals — confuse them and you choose the wrong remedy.",
+      "Cost-cutting that customers can see (quality, service) often costs more revenue than it saves."
+    ]
+  }
+]},
+{
+  code:"3.6", name:"Improving human resource performance",
+  blurb:"Structure, motivation and relations — getting performance from people.",
+  topics:[
+  {
+    id:"3.6.1", title:"Setting human resource objectives",
+    terms:[
+      {t:"HR objectives",d:"targets for managing people, e.g. engagement, training, diversity, headcount."},
+      {t:"Employee engagement",d:"employees' emotional commitment to the business and its goals."},
+      {t:"Talent development",d:"identifying and growing future skills and leaders."},
+      {t:"Hard HRM",d:"treats employees as a resource to be used efficiently — minimise cost, close control."},
+      {t:"Soft HRM",d:"treats employees as valuable assets to be developed and involved."}
+    ],
+    points:[
+      "Spec HR objectives: <strong>employee engagement and involvement, talent development, training, diversity, alignment of values, and the number, skills and location of employees</strong>.",
+      "<strong>Hard HRM:</strong> pay by results, temporary contracts, close supervision — fits cost leadership and autocratic styles. Risk: low morale and high turnover.",
+      "<strong>Soft HRM:</strong> investment in training, consultation, careers — fits differentiation and democratic styles. Risk: higher short-term cost.",
+      "Internal influences: corporate objectives, finance, the style of leadership. External: the labour market, technology, legislation and union power."
+    ],
+    formulas:[],
+    evals:[
+      "Hard vs soft is a strategic fit question: a call centre competing on cost and a design agency competing on creativity need different approaches.",
+      "Soft HRM costs more now but typically repays in retention, quality and ideas.",
+      "Most real businesses blend both — pure forms are rare."
+    ]
+  },
+  {
+    id:"3.6.2", title:"Analysing human resource performance",
+    terms:[
+      {t:"Labour turnover",d:"the proportion of staff leaving over a period."},
+      {t:"Retention rate",d:"the proportion of staff who stay over a period."},
+      {t:"Labour productivity",d:"output per employee."},
+      {t:"Labour cost per unit",d:"labour cost of producing one unit of output."}
+    ],
+    points:[
+      "<strong>High labour turnover</strong> is costly: recruitment, induction and training, lost know-how and disrupted teams. Causes: poor pay or conditions, weak leadership, low morale, rivals hiring.",
+      "Some turnover is healthy — fresh ideas come in, and newer staff may cost less. 'Normal' levels vary hugely by industry (hospitality vs engineering).",
+      "<strong>Labour productivity</strong> and <strong>labour cost per unit</strong> are the key competitiveness measures — rising productivity lets a firm pay well and still keep unit costs down.",
+      "<strong>Employee costs as a percentage of revenue</strong> shows how labour-heavy the business is, and whether pay is moving in line with sales.",
+      "Always interpret against history, rivals and industry norms — a single number proves little."
+    ],
+    formulas:[
+      {f:"Labour turnover (%)",e:"staff leaving in the period ÷ average number employed × 100"},
+      {f:"Retention rate (%)",e:"staff who stayed for the whole period ÷ number employed at the start × 100"},
+      {f:"Labour productivity",e:"output per period ÷ number of employees"},
+      {f:"Labour cost per unit",e:"total labour costs ÷ units of output"},
+      {f:"Employee costs as % of revenue",e:"labour costs ÷ revenue × 100"}
+    ],
+    evals:[
+      "Cutting labour costs can quietly cut service quality and sales — judge the ratios together, not in isolation.",
+      "Productivity gains from technology may raise output per worker while morale falls — numbers need a human-side check.",
+      "Benchmarks differ by sector; 25% turnover is a crisis in some industries and normal in others."
+    ]
+  },
+  {
+    id:"3.6.3", title:"Organisational design & the HR flow",
+    terms:[
+      {t:"Organisational design",d:"how roles, authority and communication are structured."},
+      {t:"Hierarchy",d:"the layers of management from top to bottom."},
+      {t:"Span of control",d:"the number of subordinates a manager directly oversees."},
+      {t:"Delegation",d:"passing authority (not responsibility) down to subordinates."},
+      {t:"Centralisation",d:"decisions concentrated at the top/head office."},
+      {t:"Decentralisation",d:"decision power pushed out to branches or divisions."},
+      {t:"Delayering",d:"removing layers of management."},
+      {t:"Human resource flow",d:"the movement of people into, through and out of the business."}
+    ],
+    points:[
+      "<strong>Tall structures:</strong> narrow spans, close supervision, clear promotion ladders — but slow communication and higher management costs. <strong>Flat structures:</strong> wide spans, faster communication, more delegation — but managers can be overstretched.",
+      "<strong>Delegation</strong> motivates and develops staff and frees senior time — but requires trust, training and tolerance of mistakes.",
+      "<strong>Centralisation:</strong> consistency, strong control, bulk-buying power. <strong>Decentralisation:</strong> local responsiveness, faster decisions, motivated managers. The balance depends on how much local conditions vary.",
+      "<strong>Delayering</strong> cuts costs and speeds communication — but causes redundancies, wider spans and lost expertise.",
+      "Influences on design: size, technology (communication tools enable flatter firms), leadership style, the pace of environmental change.",
+      "<strong>HR flow:</strong> the HR plan forecasts needs; <strong>inflow</strong> = recruitment &amp; selection; <strong>internal flow</strong> = training, appraisal, promotion, redeployment; <strong>outflow</strong> = retirement, redundancy, dismissal. Managing each stage well keeps the right skills in the right places."
+    ],
+    formulas:[],
+    evals:[
+      "Structure should follow strategy — a fast-changing market rewards flat, decentralised, responsive designs.",
+      "Restructuring promises savings but reliably damages morale and productivity in the short run — timing matters.",
+      "There is no universally correct span of control; it depends on task complexity and staff skill."
+    ]
+  },
+  {
+    id:"3.6.4", title:"Motivation & engagement",
+    terms:[
+      {t:"Taylor (scientific management)",d:"workers are mainly motivated by money — pay by output (piece rate)."},
+      {t:"Maslow (hierarchy of needs)",d:"five levels of need: physiological → safety → social → esteem → self-actualisation."},
+      {t:"Herzberg (two-factor theory)",d:"hygiene factors prevent dissatisfaction; motivators create satisfaction."},
+      {t:"Piece rate",d:"pay per unit produced."},
+      {t:"Commission",d:"pay linked to sales made."},
+      {t:"Performance-related pay (PRP)",d:"bonuses or rises linked to appraised performance."},
+      {t:"Job enrichment",d:"giving deeper, more challenging responsibilities."},
+      {t:"Job enlargement",d:"giving a wider range of tasks at the same level."},
+      {t:"Job rotation",d:"switching between tasks to reduce boredom."},
+      {t:"Empowerment",d:"giving employees real authority over how they work."}
+    ],
+    points:[
+      "<strong>Taylor:</strong> study the work scientifically, find the one best method, pay by output. Raises output for repetitive jobs — but treats people as machines and ignores non-financial needs.",
+      "<strong>Maslow:</strong> lower needs must be broadly met before higher ones motivate. Business links: pay (physiological), job security and safe conditions (safety), teamwork (social), recognition and status (esteem), challenging fulfilling work (self-actualisation).",
+      "<strong>Herzberg:</strong> <strong>hygiene factors</strong> (pay, conditions, policies, supervision) only prevent dissatisfaction; <strong>motivators</strong> (achievement, recognition, the work itself, responsibility, advancement) create real satisfaction → argues for <strong>job enrichment</strong>.",
+      "<strong>Financial methods:</strong> piece rate (output up, quality risk), commission (drives sales, can pressure customers), salary schemes (security, weak output link), PRP (targets focus effort, but can feel unfair and distort behaviour).",
+      "<strong>Non-financial methods:</strong> job design (enrichment, enlargement, rotation), empowerment, consultation and team working.",
+      "Choice depends on cost, the nature of the job (repetitive vs creative), skill levels and culture. A motivated, engaged workforce delivers higher productivity, better quality and service, lower turnover and more ideas."
+    ],
+    formulas:[],
+    evals:[
+      "Per Herzberg, money is mostly hygiene — pay rises stop grumbling but rarely create lasting drive; the work itself does.",
+      "PRP works where output is measurable and individual; it backfires where teamwork or quality matter most.",
+      "The best mix is contingent: Taylor-style pay suits piecework factories; enrichment and empowerment suit skilled knowledge work."
+    ]
+  },
+  {
+    id:"3.6.5", title:"Employer–employee relations",
+    terms:[
+      {t:"Employee involvement",d:"giving employees a voice in decision making."},
+      {t:"Trade union",d:"an organisation representing workers to negotiate pay and conditions."},
+      {t:"Collective bargaining",d:"negotiating terms for a whole group of employees at once."},
+      {t:"Individual bargaining",d:"each employee negotiating their own terms."},
+      {t:"Works council",d:"a forum where employee representatives and managers discuss workplace issues."},
+      {t:"Industrial action",d:"organised protest such as strikes, overtime bans or work-to-rule."}
+    ],
+    points:[
+      "Ways to involve employees: consultation, works councils, employee surveys and representation — involvement improves decisions and commitment to change.",
+      "<strong>Collective bargaining:</strong> one negotiation covers everyone — efficient for employers, more power for employees. <strong>Individual bargaining:</strong> flexible and rewards individual value, but time-consuming and can feel inconsistent.",
+      "<strong>Trade unions</strong> negotiate pay and conditions, protect members and channel grievances. For employers they raise wage costs and can constrain change — but provide a single, organised communication channel.",
+      "<strong>Good communication</strong> builds trust, prevents disputes, smooths change and supports motivation; poor communication breeds rumour and resistance.",
+      "Resolving disputes: negotiation first, then conciliation or arbitration (in the UK, often via ACAS).",
+      "Value of good relations: fewer stoppages, better reputation with customers and recruits, lower turnover, and far easier implementation of change."
+    ],
+    formulas:[],
+    evals:[
+      "Involvement slows decisions but dramatically raises commitment — most valuable during major change.",
+      "Union recognition is not simply a cost: a constructive union relationship can cut conflict and turnover.",
+      "Relations are tested in bad times — credibility is built by honest communication before it is needed."
+    ]
+  }
+]}
+];
+
+const EXAM = [
+  {
+    id:"ex-pecan",
+    title:"PeCAN PiE — building analysis paragraphs",
+    terms:[
+      {t:"Point",d:"One clear argument that directly answers the question — not a description of the case."},
+      {t:"Evidence / context",d:"A specific fact, figure or detail from the case study that anchors the point."},
+      {t:"Consequence",d:"What that point causes for the business — the first link in the chain."},
+      {t:"ANalysis chain",d:"Extended reasoning: “this means… which leads to… as a result…” pushed to a final outcome (profit, competitiveness, cash flow, motivation)."},
+      {t:"PiE — link back",d:"Finish by tying the chain explicitly back to the exact wording of the question."}
+    ],
+    points:[
+      "Use PeCAN PiE for every developed paragraph in 9–12 mark analysis answers and in essays up to 25 marks.",
+      "<strong>One developed chain beats three shallow points.</strong> Examiners reward depth of reasoning, not lists — keep asking “so what?” until you reach an end impact the business actually cares about.",
+      "Always root the paragraph in the <strong>case context</strong>: name the business, use its numbers, refer to its market. Generic theory caps your marks.",
+      "Build the chain with connective phrases: <em>this means… which leads to… as a result… ultimately…</em> Each link must logically follow from the last.",
+      "End every paragraph by answering the question asked — if the question says “improve profit”, your final sentence should mention profit.",
+      "For a 25-marker, plan <strong>two PeCAN PiE paragraphs</strong> (often one “for” and one “against”) followed by an AJIM conclusion."
+    ],
+    formulas:[],
+    evals:[
+      "If you cannot find case evidence for a point, choose a different point — context is what separates top bands.",
+      "A chain that drifts off the question scores less than a shorter chain that stays on it."
+    ]
+  },
+  {
+    id:"ex-ajim",
+    title:"AJIM — writing conclusions that score",
+    terms:[
+      {t:"A — Answer",d:"Open the conclusion with a direct judgement on the exact question — yes/no/to what extent."},
+      {t:"J — Justify",d:"Back the judgement with your single strongest argument from the essay, in one or two sentences."},
+      {t:"I — It depends",d:"Show the judgement is conditional: on objectives, market conditions, product type, finance available, or time-frame."},
+      {t:"M — Most important factor",d:"Name the one factor the decision hinges on most, and say why."}
+    ],
+    points:[
+      "A conclusion is a <strong>judgement, not a summary</strong> — never re-list your paragraphs.",
+      "Answer the question in your first sentence using its own wording, so the examiner sees an explicit judgement immediately.",
+      "Justify with your <strong>best</strong> argument only — repeating everything dilutes the judgement.",
+      "Strong “it depends” factors: the business's <strong>objectives</strong>, the <strong>market</strong> it operates in (growing or declining, competitive or not), the <strong>product</strong>, its <strong>financial position</strong>, and <strong>short vs long term</strong> effects.",
+      "Finish by committing to the single most important factor — sitting on the fence with no decision loses judgement marks.",
+      "Short-term vs long-term contrast is the most reliable evaluative angle in Business: many decisions hurt now and pay off later."
+    ],
+    formulas:[],
+    evals:[
+      "“It depends” must be specific to the case — “it depends on many factors” earns nothing.",
+      "A confident, justified judgement with one condition beats a balanced shrug."
+    ]
+  },
+  {
+    id:"ex-command",
+    title:"Command words, marks & timing",
+    terms:[
+      {t:"Explain",d:"Knowledge plus development — define the idea, then show why it matters, usually briefly in context."},
+      {t:"Analyse",d:"Chains of reasoning applied to the case — cause and effect developed through several links."},
+      {t:"Evaluate / To what extent / Justify",d:"Balanced argument plus a supported judgement — both sides, then decide."},
+      {t:"Calculate",d:"Show your working and state the units (£, %, days) — method marks exist even if the final answer slips."}
+    ],
+    points:[
+      "Match effort to marks: short explain/calculate questions are quick wins; reserve full PeCAN PiE development for 9–12 mark analysis and the biggest essays.",
+      "<strong>Plan 25-markers before writing</strong>: jot two PeCAN PiE paragraph ideas and your AJIM judgement — 3 minutes of planning prevents drift.",
+      "Every extended answer must apply to the <strong>case business</strong> — quote its figures, market and objectives rather than writing about “a business”.",
+      "With calculations, interpret the result: say what the number means for the business, not just the number.",
+      "Rough timing guide: about a minute per mark, leaving a buffer to check calculations and re-read the big essay.",
+      "Read data in the case (charts, accounts, market figures) before the questions — most application marks hide there."
+    ],
+    formulas:[],
+    evals:[
+      "The most common cause of underperformance is generic answers — application is a skill to revise, not an afterthought.",
+      "If stuck between two essay judgements, pick the one with stronger case evidence — evidence beats opinion."
+    ]
+  }
+];
+
+/* ---------- state & storage ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const STORE_KEY = "aqa_business_y1_confidence";
+let conf = {};                          // {topicId: "r"|"a"|"g"}
+let current = {type:"home"};            // view state
+const ALL_TOPICS = UNITS.flatMap(u => u.topics.map(t => ({...t, unitCode:u.code, unitName:u.name})));
+
+async function loadConf(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) conf = JSON.parse(raw) || {};
+  }catch(e){ conf = {}; }
+}
+function saveConf(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(conf)); }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function textOf(html){ const d=document.createElement("div"); d.innerHTML=html; return d.textContent||""; }
+function counts(topics){
+  const c={g:0,a:0,r:0,u:0};
+  topics.forEach(t=>{ const v=conf[t.id]; if(v) c[v]++; else c.u++; });
+  return c;
+}
+
+/* ---------- nav ---------- */
+function renderNav(){
+  const nav = $("#nav");
+  let h = `<div class="nav-label">CONTENT</div>`;
+  h += navItem("home","OV","Overview","");
+  UNITS.forEach(u=>{
+    const dots = u.topics.map(t=>`<span class="dot ${conf[t.id]||""}"></span>`).join("");
+    h += navItem("unit:"+u.code, u.code, u.name, `<span class="nav-dots">${dots}</span>`);
+  });
+  h += `<div class="nav-label">REFERENCE</div>`;
+  h += navItem("formulas","ƒx","Formula sheet","");
+  h += navItem("exam","EX","Exam technique","");
+  nav.innerHTML = h;
+  nav.querySelectorAll(".nav-item").forEach(b=>{
+    b.addEventListener("click",()=>{ go(b.dataset.go); closeMenu(); });
+  });
+  markActive();
+}
+function navItem(go, code, name, extra){
+  return `<button class="nav-item" data-go="${go}">
+    <span class="nav-code">${code}</span><span class="nav-name">${name}</span>${extra}</button>`;
+}
+function markActive(){
+  const key = current.type==="unit" ? "unit:"+current.code : current.type;
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.classList.toggle("active", b.dataset.go===key);
+  });
+}
+
+/* ---------- views ---------- */
+function go(key){
+  $("#search").value = "";
+  if(key==="home") current={type:"home"};
+  else if(key==="formulas") current={type:"formulas"};
+  else if(key==="exam") current={type:"exam"};
+  else if(key.startsWith("unit:")) current={type:"unit", code:key.slice(5)};
+  render();
+}
+function render(){
+  const v = $("#view");
+  if(current.type==="home") v.innerHTML = homeHTML();
+  else if(current.type==="unit") v.innerHTML = unitHTML(current.code);
+  else if(current.type==="formulas") v.innerHTML = formulasHTML();
+  else if(current.type==="exam") v.innerHTML = examHTML();
+  wireView(v);
+  markActive();
+  $("#main").scrollTo ? window.scrollTo({top:0}) : null;
+}
+
+function homeHTML(){
+  const c = counts(ALL_TOPICS);
+  const cards = UNITS.map(u=>{
+    const segs = u.topics.map(t=>`<span class="seg ${conf[t.id]||""}"></span>`).join("");
+    return `<button class="unit-card" data-go="unit:${u.code}">
+      <span class="nav-code mono">${u.code}</span>
+      <h3>${u.name}</h3>
+      <span class="meta">${u.topics.length} topics · ${esc(u.blurb)}</span>
+      <span class="seg-bar">${segs}</span>
+      <span class="go">Open unit →</span>
+    </button>`;
+  }).join("");
+  return `<div class="hero">
+      <div class="eyebrow mono">AQA · 7132 · UNITS 3.1–3.6</div>
+      <h1>Year One, <em>all in one place.</em></h1>
+      <p class="unit-blurb">Every topic summarised — key terms, core notes, formulas and evaluation angles. Rate each topic red, amber or green and watch the ledger fill in.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${ALL_TOPICS.length}</b><span>Spec topics</span></div>
+      <div class="stat s-g"><b>${c.g}</b><span>Secure</span></div>
+      <div class="stat s-a"><b>${c.a}</b><span>Nearly there</span></div>
+      <div class="stat s-r"><b>${c.r + c.u}</b><span>Still to do</span></div>
+    </div>
+    <div class="unit-grid">${cards}</div>`;
+}
+
+function unitHTML(code){
+  const u = UNITS.find(x=>x.code===code);
+  if(!u) return `<p class="empty">Unit not found.</p>`;
+  return `<div class="unit-head">
+      <button class="backlink" data-go="home">← Overview</button>
+      <div class="eyebrow mono">UNIT ${u.code}</div>
+      <h1>${u.name}</h1>
+      <p class="unit-blurb">${esc(u.blurb)}</p>
+    </div>` + u.topics.map(t=>topicHTML(t,{rag:true})).join("");
+}
+
+function topicHTML(t, opts){
+  const o = Object.assign({rag:true, foundIn:""}, opts||{});
+  const val = conf[t.id]||"";
+  const rag = o.rag ? `<div class="rag" data-topic="${t.id}">
+      <span class="rag-label">Confidence</span>
+      <button data-v="r" class="${val==="r"?"on-r":""}" aria-pressed="${val==="r"}" title="Red — not yet">R</button>
+      <button data-v="a" class="${val==="a"?"on-a":""}" aria-pressed="${val==="a"}" title="Amber — nearly">A</button>
+      <button data-v="g" class="${val==="g"?"on-g":""}" aria-pressed="${val==="g"}" title="Green — secure">G</button>
+    </div>` : "";
+  const found = o.foundIn ? `<div class="found-in">Found in ${o.foundIn}</div>` : "";
+  const terms = t.terms && t.terms.length ? `<div class="sect"><div class="sect-label">Key terms</div>
+      <div class="terms">${t.terms.map(x=>`<div class="term"><b>${esc(x.t)}.</b> ${esc(x.d)}</div>`).join("")}</div></div>` : "";
+  const notes = t.points && t.points.length ? `<div class="sect"><div class="sect-label">Core notes</div>
+      <ul class="notes">${t.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>` : "";
+  const forms = t.formulas && t.formulas.length ? `<div class="sect"><div class="sect-label">Formulas</div>
+      <div class="formulas">${t.formulas.map(f=>`<div class="formula"><b>${esc(f.f)}</b> — ${esc(f.e)}</div>`).join("")}</div></div>` : "";
+  const evals = t.evals && t.evals.length ? `<div class="sect"><div class="sect-label">Evaluation angles</div>
+      <ul class="evals">${t.evals.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>` : "";
+  const chip = t.id.startsWith("ex-") ? "TECHNIQUE" : t.id;
+  return `<article class="topic">
+      <div class="topic-head">
+        <div><span class="chip mono">${chip}</span><h2>${esc(t.title)}</h2>${found}</div>
+        ${rag}
+      </div>
+      ${terms}${notes}${forms}${evals}
+    </article>`;
+}
+
+function formulasHTML(){
+  const blocks = UNITS.map(u=>{
+    const fs = u.topics.flatMap(t=>t.formulas||[]);
+    if(!fs.length) return "";
+    return `<div class="sect"><div class="sect-label">${u.code} · ${esc(u.name)}</div>
+      <div class="formulas">${fs.map(f=>`<div class="formula"><b>${esc(f.f)}</b> — ${esc(f.e)}</div>`).join("")}</div></div>`;
+  }).join("");
+  return `<div class="unit-head">
+      <button class="backlink" data-go="home">← Overview</button>
+      <div class="eyebrow mono">REFERENCE</div>
+      <h1>Formula sheet</h1>
+      <p class="unit-blurb">Every quantitative skill from Year 1 in one place. Always show working and state units — £, %, days, units.</p>
+    </div><article class="topic">${blocks}</article>`;
+}
+
+function examHTML(){
+  return `<div class="unit-head">
+      <button class="backlink" data-go="home">← Overview</button>
+      <div class="eyebrow mono">REFERENCE</div>
+      <h1>Exam technique</h1>
+      <p class="unit-blurb">How marks are actually earned: PeCAN PiE paragraphs, AJIM conclusions, and reading command words properly.</p>
+    </div>` + EXAM.map(t=>topicHTML(t,{rag:false})).join("");
+}
+
+/* ---------- search ---------- */
+function searchHTML(q){
+  const ql = q.toLowerCase();
+  const hits = ALL_TOPICS.filter(t=>{
+    const hay = (t.title+" "+(t.terms||[]).map(x=>x.t+" "+x.d).join(" ")+" "+(t.points||[]).map(textOf).join(" ")).toLowerCase();
+    return hay.includes(ql);
+  });
+  const head = `<div class="unit-head"><div class="eyebrow mono">SEARCH</div>
+      <h1>“${esc(q)}”</h1>
+      <p class="unit-blurb">${hits.length} topic${hits.length===1?"":"s"} matched.</p></div>`;
+  if(!hits.length) return head + `<p class="empty">Nothing found — try a broader term like “quality” or “motivation”.</p>`;
+  return head + hits.map(t=>topicHTML(t,{rag:true, foundIn:`${t.unitCode} — ${t.unitName}`})).join("");
+}
+
+/* ---------- wiring ---------- */
+function wireView(v){
+  v.querySelectorAll("[data-go]").forEach(b=> b.addEventListener("click",()=>go(b.dataset.go)));
+  v.querySelectorAll(".rag").forEach(group=>{
+    const id = group.dataset.topic;
+    group.querySelectorAll("button").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const val = btn.dataset.v;
+        if(conf[id]===val) delete conf[id]; else conf[id]=val;
+        saveConf();
+        group.querySelectorAll("button").forEach(b2=>{
+          const on = conf[id]===b2.dataset.v;
+          b2.className = on ? "on-"+b2.dataset.v : "";
+          b2.setAttribute("aria-pressed", on);
+        });
+        renderNav();
+        if(current.type==="home") render();
+      });
+    });
+  });
+}
+
+const searchBox = $("#search");
+searchBox.addEventListener("input", ()=>{
+  const q = searchBox.value.trim();
+  const v = $("#view");
+  if(q.length>=2){ v.innerHTML = searchHTML(q); wireView(v); }
+  else { render(); }
+});
+
+$("#resetBtn").addEventListener("click", ()=>{
+  if(confirm("Clear all red/amber/green ratings?")){
+    conf = {}; saveConf(); renderNav(); render();
+  }
+});
+
+/* mobile menu */
+const sidebar=$("#sidebar"), scrim=$("#scrim"), menuBtn=$("#menuBtn");
+function closeMenu(){ sidebar.classList.remove("open"); scrim.classList.remove("show"); }
+menuBtn.addEventListener("click",()=>{ sidebar.classList.toggle("open"); scrim.classList.toggle("show"); });
+scrim.addEventListener("click", closeMenu);
+
+/* ---------- init ---------- */
+(async function init(){
+  await loadConf();
+  renderNav();
+  render();
+})();
+</script>
+</body>
+</html>
